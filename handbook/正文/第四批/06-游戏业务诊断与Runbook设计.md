@@ -36,23 +36,26 @@
 
 ```mermaid
 flowchart TD
-    A["收到玩家反馈"] --> B["确认玩家、区服、角色、时间和奖励"]
-    B --> C{"是否存在领取请求？"}
-    C -- "否" --> D["调查客户端入口、网络和资格"]
-    C -- "是" --> E["查询权威请求处理结果"]
-    E --> F{"是否有奖励交易记录？"}
-    F -- "有" --> G["核对背包、邮件和客户端展示"]
-    F -- "无" --> H["调查资格、发奖事务和异常队列"]
-    G --> I{"业务结果是否正确？"}
-    H --> I
-    I -- "否" --> J["评估补发、回滚或补偿"]
-    I -- "是" --> K["解释结果或修复展示问题"]
-    J --> L["审批并执行处置"]
-    K --> M["记录结论和证据"]
-    L --> M
+    A["收到玩家反馈"] --> B["固定玩家、区服、业务操作与截止版本"]
+    B --> C{"能否确认领取请求？"}
+    C -- "记录完整，未查到" --> D["调查客户端入口、网络和资格"]
+    C -- "范围或权限不明" --> U["证据不足：记录缺口和补查人，暂停处置"]
+    C -- "能" --> E["按同一操作查询权威奖励流水"]
+    E --> F{"是否有匹配的入账交易？"}
+    F -- "有" --> G["确认入账，核对账本与展示的版本"]
+    F -- "未查到" --> W{"覆盖本次操作且完整到截止版本？"}
+    W -- "否或未知" --> U
+    W -- "是" --> H["截至约定版本未入账，调查发奖事务和异常队列"]
+    G --> M["记录结论、证据范围和后续动作"]
+    H --> M
+    G -- "已定位展示错误" --> P["按审批和回滚规则处置，再核对实际结果"]
+    H -- "已定位失败且确认可安全恢复" --> P
+    P --> M
+    D --> M
+    U --> M
 ```
 
-每一步都应说明查询入口、权限要求、预期结果和停止条件。
+一次 HTTP 200 只能确认请求层的响应。查到账本交易后，核对金额、操作标识和展示读取的版本。查询为空时，只有确认权限、范围和完整水位均覆盖约定截止点，才能判断截至该时点未入账。证据不足时记录缺口和补查人，暂停补发、回滚或补偿。
 
 ## 4. 诊断模板
 
@@ -72,16 +75,23 @@ incident:
 
   evidence:
     request:
-      found: "true | false | unknown"
+      found: null  # 查询范围未知时保留空值
       request_id: null
     operation:
       status: "unknown"
       operation_id: null
     transaction:
-      found: "true | false | unknown"
+      found: null  # 已确认时填 true 或 false
       transaction_id: null
+      ledger_revision: null
+      query_scope: null
+      query_permission_confirmed: null
+      cutoff_revision: null
+      complete_through_revision: null
+      missing_evidence_owner: null
     inventory:
       status: "unknown"
+      observed_revision: null
     config_version: null
     server_version: null
 
@@ -92,12 +102,12 @@ incident:
       status: "unverified"
 
   conclusion:
-    status: "confirmed | probable | unknown"
+    status: "unknown"  # 核实后可填 confirmed 或 probable
     cause: null
     limitations: []
 
   action:
-    type: "none | retry | compensate | rollback | escalate"
+    type: "none"  # 处置经审批后记录实际操作
     approval: "required-if-applicable"
 ```
 
@@ -154,3 +164,5 @@ AI 可以辅助查询、整理证据和提出方案，但不应因为能调用�
 Runbook 让已知操作可以被重复执行，Playbook 让未知问题能够被有序调查。
 
 **真正可读的线上系统，不仅让专家能查出原因，还应让没有参与原始开发的人沿着证据完成诊断，并知道何时不能继续猜测。**
+
+[阅读路线与版本](../../00-出版说明与阅读路线.md) · [参考文献](../../参考文献.md) · [证据边界](../../附录A-证据边界与引用审查.md)

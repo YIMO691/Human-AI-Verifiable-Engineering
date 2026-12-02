@@ -18,4 +18,8 @@
 - 章节版与单文件手册有相同段落时，请写明两处位置，并检查改动后的引用、代码块和相对链接。
 - 对真实试点的观察，请注明项目条件、版本、样本和局限。正式发布的审稿与校对条件见附录 C。[出版前最终关闭清单](handbook/附录C-出版前最终关闭清单.md)
 
+编辑分章、导读、文献或附录后，在仓库根运行 `python tools/build_handbook.py` 同步合订本和 SHA-256 清单。提交前用 `python tools/build_handbook.py --check` 验证可重建性。
+
+示例回归使用 markdown-it-py、PyYAML 与 gherkin-official。运行 `python tools/check_handbook_examples.py` 可逐块解析模板，核对空值和 Gherkin 步骤，并比较两种版本中的示例。Mermaid 的实际渲染版本及结果见[本轮复测](docs/reviews/v1.0-rc1/fixes.md)。
+
 当前候选稿尚未指定开放许可证。引用第三方论文、规范和报告时，请保留作者、出处和原始链接。
