@@ -32,6 +32,8 @@ Anthropic 的 Agent Eval 指南也使用 task、trial、grader、transcript 和 
 
 ## 2. Eval、传统测试、Benchmark 的区别
 
+**表 47　Eval、测试与基准的适用问题**
+
 | 类型 | 主要目的 | 典型对象 |
 |---|---|---|
 | 软件测试 | 检查某个实现是否满足预期行为 | 函数、模块、系统 |
@@ -47,6 +49,8 @@ Anthropic 的 Agent Eval 指南也使用 task、trial、grader、transcript 和 
 ## 3. 本体系需要评测什么
 
 建议分为六个层次：
+
+**表 48　工程体系中的评测对象**
 
 | 层次 | 评测对象 | 核心问题 |
 |---|---|---|
@@ -93,6 +97,8 @@ Anthropic 的 Agent Eval 指南也使用 task、trial、grader、transcript 和 
 因此应采用分维度指标，并对高风险失败设置硬门槛。
 
 ## 6. Eval 的基本闭环
+
+**图 27　从工程主张构造评测和反馈**
 
 ```mermaid
 flowchart TD

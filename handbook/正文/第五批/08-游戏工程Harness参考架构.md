@@ -10,6 +10,8 @@
 
 ## 1. 领域化 Harness
 
+**图 26　游戏客户端任务的执行环境**
+
 ```mermaid
 flowchart TB
     A["Task Router"] --> B["Project Context"]

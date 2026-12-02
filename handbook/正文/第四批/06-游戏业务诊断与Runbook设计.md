@@ -25,6 +25,8 @@
 
 ## 2. Runbook 与 Playbook
 
+**表 36　Runbook 和 Playbook 的使用时机**
+
 | 类型 | 适用情况 | 内容 |
 |---|---|---|
 | SOP | 稳定、已知的重复操作 | 步骤、输入、输出、检查点 |
@@ -33,6 +35,8 @@
 | Incident Record | 已发生事件的历史记录 | 影响、时间线、原因、处置和行动项 |
 
 ## 3. 示例：奖励未到账 Playbook
+
+**图 21　奖励未到账时如何判断证据是否充分**
 
 ```mermaid
 flowchart TD
