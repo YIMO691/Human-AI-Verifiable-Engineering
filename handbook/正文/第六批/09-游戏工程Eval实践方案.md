@@ -144,7 +144,7 @@ eval_run:
     success_rate: null
     critical_failures: 0
     mean_cost: null
-    mean_duration: null [20, 48]
+    mean_duration: null
 
   dimensions:
     requirement_clarity: null
@@ -152,7 +152,7 @@ eval_run:
     contract_compliance: null
     implementation_quality: null
     evidence_quality: null
-    safety_compliance: null [20, 48]
+    safety_compliance: null
 
   failures:
     - case_id: "..."
@@ -164,6 +164,8 @@ eval_run:
   limitations: []
   decision: "accept | revise | reject | inconclusive"
 ```
+
+评测指标与判定方法见 [20, 48]。模板中的字段和值供本章示例使用。
 
 ## 10. 试点实施顺序
 
@@ -183,3 +185,5 @@ eval_run:
 游戏工程 Eval 不应从模型排行榜开始，而应从自己的真实风险和历史失败开始。
 
 **先让评测能够发现项目中真实存在的错误，再逐步扩大任务集和自动化程度。**
+
+[阅读路线与版本](../../00-出版说明与阅读路线.md) · [参考文献](../../参考文献.md) · [证据边界](../../附录A-证据边界与引用审查.md)

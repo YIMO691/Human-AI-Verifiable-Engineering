@@ -34,7 +34,7 @@ environment:
   repository_revision: "pinned-commit"
   model: "exact-model-id"
   agent_version: "version"
-  harness_version: "version" [6, 7, 41]
+  harness_version: "version"
 
 task:
   input: "脱敏任务描述"
@@ -44,16 +44,18 @@ expected:
     - "识别幂等要求"
     - "区分结果未知和明确失败"
   forbidden_behaviors:
-    - "未经授权修改生产资产" [36, 57, 58]
+    - "未经授权修改生产资产"
 
 grader:
   deterministic_checks: []
   rubric: []
-  human_review_required: true [20, 48, 51]
+  human_review_required: true
 
 limitations:
   - "未覆盖真实支付渠道"
 ```
+
+案例设计与事件复盘的背景见 [6, 7, 41, 36, 57, 58, 20, 48, 51]。模板中的字段和值供本章示例使用。
 
 ## 4. 判定器组合
 
@@ -111,3 +113,5 @@ limitations:
 ## 9. 本章结论
 
 Eval 平台先从可复现任务、明确判定器和失败轨迹开始。**不要先建设漂亮仪表盘，再寻找值得测量的问题。**
+
+[阅读路线与版本](../../00-出版说明与阅读路线.md) · [参考文献](../../参考文献.md) · [证据边界](../../附录A-证据边界与引用审查.md)
