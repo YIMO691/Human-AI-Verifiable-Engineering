@@ -10,6 +10,8 @@ Agent 的任务执行不是简单的“给 Prompt—等待代码”。复杂工�
 
 ## 1. 任务生命周期
 
+**图 25　Agent 任务的运行状态**
+
 ```mermaid
 stateDiagram-v2
     [*] --> Received

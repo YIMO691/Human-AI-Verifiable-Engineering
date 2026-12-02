@@ -31,6 +31,8 @@
 
 本研究将 Harness 分为七个部分：
 
+**表 39　Harness 的组件及作用**
+
 | 部分 | 作用 | 典型资产 |
 |---|---|---|
 | Task Interface | 定义目标、范围、输入、输出和完成条件 | Task Spec、验收标准 |
@@ -42,6 +44,8 @@
 | Observability & Governance | 记录执行、成本、风险和决策 | Trace、Audit、Run Log、Owner |
 
 ## 3. 总体架构
+
+**图 22　Agent 执行环境中的人员、工具和边界**
 
 ```mermaid
 flowchart TB
@@ -73,6 +77,8 @@ flowchart TB
 这里划分的是逻辑职责。仓库文件、脚本和 CI 可以承担这些职责，是否拆成独立服务由团队根据规模、权限和维护成本决定。
 
 ## 4. Harness 与相邻概念的边界
+
+**表 40　Harness 与相邻概念的分工**
 
 | 概念 | 主要职责 | 与 Harness 的关系 |
 |---|---|---|

@@ -6,7 +6,7 @@ import yaml
 from gherkin.parser import Parser
 from markdown_it import MarkdownIt
 
-from build_handbook import BOOK, COMPILED, GUIDE, sections, text
+from build_handbook import BOOK, COMPILED, GUIDE, PILOT_CASES, sections, text
 
 
 MARKDOWN = MarkdownIt("commonmark")
@@ -47,6 +47,7 @@ def main():
     pages = [(GUIDE, "reading-guide")]
     for _, group in sections():
         pages.extend(group)
+    pages.append((PILOT_CASES, "pilot-cases"))
     pages.extend((path, path.stem) for path in sorted(BOOK.glob("附录*.md")))
     inventory = Counter()
     parsed = Counter()

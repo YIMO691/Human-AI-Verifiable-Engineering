@@ -12,10 +12,11 @@ from urllib.parse import unquote
 BOOK = (Path(__file__).resolve().parents[1] / "handbook").resolve()
 GUIDE = BOOK / "00-出版说明与阅读路线.md"
 REFERENCES = BOOK / "参考文献.md"
+PILOT_CASES = BOOK / "实践案例-素材交接与生物制作.md"
 COMPILED = BOOK / "人机协同的可验证工程体系_完整手册.md"
 MANIFEST = BOOK / "PUBLICATION_MANIFEST.json"
 BATCHES = ("第一批", "第二批", "第三批", "第四批", "第五批", "第六批", "第七批", "第八批")
-EDITION = "v1.0-rc2"
+EDITION = "v1.0.0"
 EDITION_DATE = "2026-12-02"
 RELATIVE_LINK = re.compile(r"\]\((?![a-zA-Z][a-zA-Z0-9+.-]*:|[/#])([^()\s#]+\.md)(#[^()\s]+)?\)")
 CITATION = re.compile(r"(?<!\\)\[(\d+(?:,\s*\d+)*)\](?!\()")
@@ -84,6 +85,7 @@ def generate():
                   (BOOK / "附录A-证据边界与引用审查.md", "appendix-a"),
                   (BOOK / "附录B-最终出版编辑与对抗式审校报告.md", "appendix-b"),
                   (BOOK / "附录C-出版前最终关闭清单.md", "appendix-c")]
+    groups.append(("工程实践", [(PILOT_CASES, "pilot-cases")]))
     groups.append(("参考文献与附录", appendices))
     anchors = {path.relative_to(BOOK).as_posix(): anchor for _, group in groups for path, anchor in group}
     anchors[GUIDE.name] = "reading-guide"
@@ -119,7 +121,7 @@ def generate():
             "bytes": len(content),
             "sha256": hashlib.sha256(content).hexdigest(),
         })
-    manifest = {"generated_at": EDITION_DATE, "release_candidate": EDITION, "status": "draft",
+    manifest = {"generated_at": EDITION_DATE, "version": EDITION, "release_candidate": None, "status": "released",
                 "baseline_tag": "v1.0-rc1", "reader_documents": len(articles),
                 "reference_entries": len(slots) - len(aliases), "reference_number_slots": len(slots),
                 "legacy_reference_aliases": aliases, "numeric_citation_occurrences": len(ids),
