@@ -1,15 +1,17 @@
 """Check the handbook's published examples with markdown-it-py, PyYAML and gherkin-official."""
 
+import re
 from collections import Counter
+from urllib.parse import unquote, urlsplit
 
 import yaml
 from gherkin.parser import Parser
 from markdown_it import MarkdownIt
 
-from build_handbook import BOOK, COMPILED, GUIDE, PILOT_CASES, sections, text
+from build_handbook import BACK_MATTER, COMPILED, GUIDE, PILOT_CASES, sections, text
 
 
-MARKDOWN = MarkdownIt("commonmark")
+MARKDOWN = MarkdownIt("commonmark").enable("table")
 LANGUAGES = {"mermaid", "yaml", "gherkin", "csharp"}
 YAML_CASES = {"ch-6-9": "eval_run", "ch-7-2": "incident", "ch-8-10": "pilot"}
 
@@ -17,6 +19,33 @@ YAML_CASES = {"ch-6-9": "eval_run", "ch-7-2": "incident", "ch-8-10": "pilot"}
 def examples(path):
     return [(t.info, t.content) for t in MARKDOWN.parse(text(path))
             if t.type == "fence" and t.info in LANGUAGES]
+
+
+def check_compiled_navigation(source, pages):
+    ids = re.findall(r'<a id="([^"]+)"></a>', source)
+    anchors = set(ids)
+    if len(ids) != len(anchors):
+        raise ValueError("合订本有重复的显式锚点")
+
+    if "book-contents" not in anchors:
+        raise ValueError("合订本缺少全书目录")
+    contents = source.split('<a id="book-contents"></a>', 1)[1].split("\n---\n", 1)[0]
+    expected = [anchor for _, anchor in pages if anchor != "reading-guide"]
+    if re.findall(r"^- \[.*?\]\(#([^()]+)\)$", contents, re.M) != expected:
+        raise ValueError("目录与正式章节的顺序或数量不一致")
+
+    count = 0
+    for block in MARKDOWN.parse(source):
+        for token in block.children or []:
+            if token.type != "link_open":
+                continue
+            href = urlsplit(token.attrGet("href"))
+            if href.scheme or href.netloc:
+                continue
+            if href.path or unquote(href.fragment) not in anchors:
+                raise ValueError(f"合订本中无法离线跳转: {token.attrGet('href')}")
+            count += 1
+    return count
 
 
 def check_yaml(anchor, sample):
@@ -48,7 +77,8 @@ def main():
     for _, group in sections():
         pages.extend(group)
     pages.append((PILOT_CASES, "pilot-cases"))
-    pages.extend((path, path.stem) for path in sorted(BOOK.glob("附录*.md")))
+    pages.extend(BACK_MATTER)
+    links = check_compiled_navigation(text(COMPILED), pages)
     inventory = Counter()
     parsed = Counter()
     checked = set()
@@ -70,7 +100,7 @@ def main():
         raise ValueError("未找到需检查字段类型或步骤归属的示例")
     if Counter(examples(COMPILED)) != inventory:
         raise ValueError("分章与合订本的示例内容或数量不一致")
-    print("示例一致。", ", ".join(f"{k}: {v}" for k, v in sorted(parsed.items())))
+    print(f"合订本目录及 {links} 个内部链接通过。示例一致。", ", ".join(f"{k}: {v}" for k, v in sorted(parsed.items())))
 
 
 if __name__ == "__main__":

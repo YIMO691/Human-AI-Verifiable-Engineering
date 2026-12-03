@@ -15,11 +15,29 @@ REFERENCES = BOOK / "参考文献.md"
 PILOT_CASES = BOOK / "实践案例-素材交接与生物制作.md"
 COMPILED = BOOK / "人机协同的可验证工程体系_完整手册.md"
 MANIFEST = BOOK / "PUBLICATION_MANIFEST.json"
-BATCHES = ("第一批", "第二批", "第三批", "第四批", "第五批", "第六批", "第七批", "第八批")
-EDITION = "v1.0.0"
-EDITION_DATE = "2026-12-02"
+BATCHES = (
+    ("第一批", "软件工程中的问题与证据"),
+    ("第二批", "需求、工程契约与程序员的判断"),
+    ("第三批", "项目经验与工程规范"),
+    ("第四批", "从运行结果追查设计与实现"),
+    ("第五批", "Agent 的执行环境与权限"),
+    ("第六批", "测试、Eval 与工程评测"),
+    ("第七批", "生产反馈与组织学习"),
+    ("第八批", "团队实施与项目试点"),
+)
+BACK_MATTER = (
+    (REFERENCES, "references"),
+    (BOOK / "附录A-证据边界与引用审查.md", "appendix-a"),
+    (BOOK / "附录B-最终出版编辑与对抗式审校报告.md", "appendix-b"),
+    (BOOK / "附录C-出版前最终关闭清单.md", "appendix-c"),
+)
+EDITION = "v1.1.0"
+EDITION_DATE = "2026-12-03"
 RELATIVE_LINK = re.compile(r"\]\((?![a-zA-Z][a-zA-Z0-9+.-]*:|[/#])([^()\s#]+\.md)(#[^()\s]+)?\)")
-CITATION = re.compile(r"(?<!\\)\[(\d+(?:,\s*\d+)*)\](?!\()")
+# Ignore numbers inside inline code when indexing and linking citations.
+NUMERIC_CITATION = r"(?<!\\)\[(?P<numbers>\d+(?:,\s*\d+)*)\](?!\()"
+CITATION = re.compile(NUMERIC_CITATION)
+PROSE_SPAN = re.compile(r"(?<!`)(?P<ticks>`+)(?!`).*?(?<!`)(?P=ticks)(?!`)|" + NUMERIC_CITATION)
 FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
 
 
@@ -33,12 +51,12 @@ def sections():
         (core / "03-理论定稿-核心框架.md", "framework"),
         (core / "AI编码的工程信任与游戏项目的全生命周期可读性.md", "overview"),
     ])]
-    for number, batch in enumerate(BATCHES, 1):
+    for number, (batch, topic) in enumerate(BATCHES, 1):
         files = sorted((BOOK / "正文" / batch).glob("[0-9][0-9]-*.md"))
         if not files:
             raise ValueError(f"{batch} 缺少正文")
         group = [(path, f"ch-{number}-{int(path.name.split('-', 1)[0])}") for path in files]
-        groups.append((batch + "｜研究正文", group))
+        groups.append((f"{batch}｜{topic}", group))
     return groups
 
 
@@ -62,7 +80,7 @@ def markdown_lines(source):
         raise ValueError("Markdown 代码围栏未关闭")
 
 
-def render_section(path, anchors):
+def render_section(path, anchors, link_citations=False):
     parent = path.relative_to(BOOK).parent.as_posix()
 
     def local_link(match):
@@ -72,8 +90,19 @@ def render_section(path, anchors):
         target = match[2] or "#" + anchors[relative]
         return f"]({target})"
 
-    lines = [line if inside else RELATIVE_LINK.sub(local_link, line)
-             for line, inside in markdown_lines(text(path))]
+    def citation_link(match):
+        if match["ticks"] or (match.start() and match.string[match.start() - 1] == "["):
+            return match[0]  # Preserve inline code and explicit reference links.
+        numbers = [number.strip() for number in match["numbers"].split(",")]
+        return r"\[" + ", ".join(f"[{n}](#ref-{n})" for n in numbers) + r"\]"
+
+    lines = []
+    for line, inside in markdown_lines(text(path)):
+        if not inside:
+            line = RELATIVE_LINK.sub(local_link, line)
+            if link_citations:
+                line = PROSE_SPAN.sub(citation_link, line)
+        lines.append(line)
     anchor = anchors[path.relative_to(BOOK).as_posix()]
     return f'<a id="{anchor}"></a>\n\n' + "\n".join(lines).strip("\n")
 
@@ -81,21 +110,26 @@ def render_section(path, anchors):
 def generate():
     groups = sections()
     articles = [path for _, group in groups for path, _ in group]
-    appendices = [(REFERENCES, "references"),
-                  (BOOK / "附录A-证据边界与引用审查.md", "appendix-a"),
-                  (BOOK / "附录B-最终出版编辑与对抗式审校报告.md", "appendix-b"),
-                  (BOOK / "附录C-出版前最终关闭清单.md", "appendix-c")]
     groups.append(("工程实践", [(PILOT_CASES, "pilot-cases")]))
-    groups.append(("参考文献与附录", appendices))
+    groups.append(("参考文献与附录", BACK_MATTER))
     anchors = {path.relative_to(BOOK).as_posix(): anchor for _, group in groups for path, anchor in group}
     anchors[GUIDE.name] = "reading-guide"
     if len(set(anchors.values())) != len(anchors):
         raise ValueError("合订章节锚点重复")
 
-    sections_text = [render_section(GUIDE, anchors)]
+    contents = ['<a id="book-contents"></a>', "", "## 全书分章目录"]
+    for heading, group in groups:
+        contents.extend(["", "### " + heading, ""])
+        for path, anchor in group:
+            title = text(path).splitlines()[0].removeprefix("# ").strip()
+            if anchor == "framework":
+                title = "核心理论框架"
+            contents.append(f"- [{title}](#{anchor})")
+
+    sections_text = [render_section(GUIDE, anchors), "\n".join(contents)]
     for heading, group in groups:
         sections_text.append("---\n\n# " + heading)
-        sections_text.extend(render_section(path, anchors) for path, _ in group)
+        sections_text.extend(render_section(path, anchors, path in articles) for path, _ in group)
     compiled = ("\n\n".join(sections_text) + "\n").encode("utf-8")
 
     bibliography = text(REFERENCES)
@@ -106,8 +140,9 @@ def generate():
     for article in articles:
         for line, inside in markdown_lines(text(article)):
             if not inside:
-                for numbers in CITATION.findall(line):
-                    ids.extend(int(number) for number in numbers.split(","))
+                for match in PROSE_SPAN.finditer(line):
+                    if match["numbers"]:
+                        ids.extend(int(number) for number in match["numbers"].split(","))
     if set(ids) != slots - aliases.keys() or not set(aliases.values()) <= set(ids):
         raise ValueError(f"正文与现行书目编号不一致: {sorted(set(ids) ^ (slots - aliases.keys()))}")
 
@@ -121,8 +156,8 @@ def generate():
             "bytes": len(content),
             "sha256": hashlib.sha256(content).hexdigest(),
         })
-    manifest = {"generated_at": EDITION_DATE, "version": EDITION, "release_candidate": None, "status": "released",
-                "baseline_tag": "v1.0-rc1", "reader_documents": len(articles),
+    manifest = {"generated_at": EDITION_DATE, "version": EDITION, "release_candidate": None, "status": "ready_for_release",
+                "baseline_tag": "v1.0.0", "reader_documents": len(articles),
                 "reference_entries": len(slots) - len(aliases), "reference_number_slots": len(slots),
                 "legacy_reference_aliases": aliases, "numeric_citation_occurrences": len(ids),
                 "unique_references_cited": len(set(ids)), "files": entries}

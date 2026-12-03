@@ -1,43 +1,48 @@
 {
-  "generated_at": "2026-12-02",
-  "version": "v1.0.0",
+  "generated_at": "2026-12-03",
+  "version": "v1.1.0",
   "release_candidate": null,
-  "status": "released",
-  "baseline_tag": "v1.0-rc1",
-  "reader_documents": 57,
-  "reference_entries": 87,
-  "reference_number_slots": 89,
+  "status": "ready_for_release",
+  "baseline_tag": "v1.0.0",
+  "reader_documents": 58,
+  "reference_entries": 97,
+  "reference_number_slots": 99,
   "legacy_reference_aliases": {
     "83": 44,
     "84": 7
   },
-  "numeric_citation_occurrences": 866,
-  "unique_references_cited": 87,
+  "numeric_citation_occurrences": 829,
+  "unique_references_cited": 97,
   "files": [
     {
       "path": "00-出版说明与阅读路线.md",
-      "bytes": 7018,
-      "sha256": "71323e8a9f0cad73a7687a424cc3266c51980237ee8520b297e3f09574595e0b"
+      "bytes": 2484,
+      "sha256": "bac28817dd43a3b8cb57c4a674a8ff4211ffefa92b41728f81597b9c1a82848d"
     },
     {
       "path": "README.md",
-      "bytes": 1614,
-      "sha256": "11df8449be82264a6df628703782c068fcd55ae5548b93d31e52557cf67aea50"
+      "bytes": 995,
+      "sha256": "3609565ab735c2f62c2b634eac1f50c434940117b3c00883710659a026e7dae4"
+    },
+    {
+      "path": "专题/程序员个人工程判断/README.md",
+      "bytes": 728,
+      "sha256": "40110888f494ad58c0b05d25072d1d2de6037b5c831afea79b54a452d11c1020"
     },
     {
       "path": "人机协同的可验证工程体系_完整手册.md",
-      "bytes": 392758,
-      "sha256": "f7aacf5be3d5a525a6b701f62ea554629e9fdf212d36fbba941b70418273e1d0"
+      "bytes": 412426,
+      "sha256": "4f0d267b4758f753a8c95698ceaae6d2ee9914ded848797a6fe64d2fe9af1e2e"
     },
     {
       "path": "内部引用编号对照.md",
-      "bytes": 8355,
-      "sha256": "26dd711557812dd91ae1b769474aa6e99cb97e673749801b59e6d49a574ed503"
+      "bytes": 9180,
+      "sha256": "7d15df4514a84f248ef2451f997333e6af6804db693a4491c1e25c65b435da0e"
     },
     {
       "path": "参考文献.md",
-      "bytes": 19579,
-      "sha256": "8e2f0d95d80c4ffb5b305cf711e134e51e0720e6f8cbe06c74dc4c87231795ce"
+      "bytes": 22178,
+      "sha256": "84104116a491b0ed2c3b30f62d9b6a764cfbe927502496271dfd6ecbfc644038"
     },
     {
       "path": "实践案例-素材交接与生物制作.md",
@@ -91,23 +96,23 @@
     },
     {
       "path": "核心综述与理论框架/03-理论定稿-核心框架.md",
-      "bytes": 8903,
-      "sha256": "999ad6385b0665042530229e0fb5dc6776d5ebf861509374287a1591e4091620"
+      "bytes": 9850,
+      "sha256": "29fbaa89cb0a9beb9e60100a019be5f19e12352ed02bd1c9c75319ac66b565a8"
     },
     {
       "path": "核心综述与理论框架/AI编码的工程信任与游戏项目的全生命周期可读性.md",
-      "bytes": 17120,
-      "sha256": "7c8283e687529c27d8150d8fd8b4866384003a103b1887e86d47655306ca10cb"
+      "bytes": 17102,
+      "sha256": "4eb6a293c5ed09c0693e9110a6c7a0050eda7921740874dff5bd313d6876d542"
     },
     {
       "path": "正文/第一批/01-问题背景与核心命题.md",
-      "bytes": 18719,
-      "sha256": "1f7a5672e0f5fe8bbbba3b1454b84077cc01294f7118152e64908fc52d0b6bb7"
+      "bytes": 17090,
+      "sha256": "de2e824fb447591b63ea16fdbfb40bbdf4c47a8c1c4e23612ffb77848f6059df"
     },
     {
       "path": "正文/第一批/02-研究边界、概念与证据原则.md",
-      "bytes": 8960,
-      "sha256": "50d81a5f522147a55e7dd1e83a6c2a4dabcd848a24b7a9243fd50440d379840e"
+      "bytes": 8145,
+      "sha256": "9d13195bce9098c15c24610f131ddf0b162a8e5dc8033f88134be74c4beb4af3"
     },
     {
       "path": "正文/第七批/01-生产反馈闭环与工程进化.md",
@@ -141,8 +146,8 @@
     },
     {
       "path": "正文/第七批/07-知识持续进化与组织学习.md",
-      "bytes": 4471,
-      "sha256": "9a072e060510735fcada3973e6297e6e5275d864ff760adeb3536472e1f94e37"
+      "bytes": 4716,
+      "sha256": "315187eca9a007836cb9b727dbc46da28037a56e18c4766c2ce1dd9143edc290"
     },
     {
       "path": "正文/第七批/08-游戏工程生产反馈实践方案.md",
@@ -151,13 +156,13 @@
     },
     {
       "path": "正文/第三批/01-从个人经验到组织知识.md",
-      "bytes": 6439,
-      "sha256": "5f5e8fd62c96b877f52f97d77e5aba292343f248d5cf0c32b716caa5ab2fe6ea"
+      "bytes": 6692,
+      "sha256": "346c03d9691378e883dc8f9d60dbc17178d806cf912eed532a29c1d0c7f6a1ee"
     },
     {
       "path": "正文/第三批/02-工程规范体系的分层与分类.md",
-      "bytes": 7851,
-      "sha256": "64c310ad0413c798708611e75395ec0d4bd8283a200df64d7dd3d8012f094654"
+      "bytes": 7822,
+      "sha256": "3083e58b6e841e9d6672ed767eaa6fa82b023a60bcda12d988ddbc542da92a87"
     },
     {
       "path": "正文/第三批/03-Rule-ADR-SOP-Skill与自动化检查.md",
@@ -171,8 +176,8 @@
     },
     {
       "path": "正文/第三批/05-规范冲突-版本与可信度治理.md",
-      "bytes": 5616,
-      "sha256": "5859f29599f2d089bbcbba540669566617dec1b40f976262df3b263ba4bd502d"
+      "bytes": 5778,
+      "sha256": "371adea16e41d70ff29450c789a0f7b9aa934dd3c7cca35b517078588707727f"
     },
     {
       "path": "正文/第三批/06-游戏工程知识沉淀案例.md",
@@ -181,13 +186,13 @@
     },
     {
       "path": "正文/第二批/01-需求共识与沟通偏差.md",
-      "bytes": 9873,
-      "sha256": "b2692b848dbed6f45671a2a5bd878fa0b1a56b308f888a62b0fc96f894ec66c8"
+      "bytes": 9699,
+      "sha256": "e1885f8c115af540f7cf8ece65032c0401c83f1904419f0f613f797d3a69ce84"
     },
     {
       "path": "正文/第二批/02-示例驱动需求分析与BDD.md",
-      "bytes": 9188,
-      "sha256": "bb3472b06fb5c87636abc88c3bd56905ad22ddb4b0f4fc2753efb73fdce6b072"
+      "bytes": 9288,
+      "sha256": "31667a576252bb6847e3812d7c5e7be8d9ea9a017b5cb3e22c54ac5ca1a0381c"
     },
     {
       "path": "正文/第二批/03-从业务需求到工程契约.md",
@@ -196,13 +201,18 @@
     },
     {
       "path": "正文/第二批/04-契约到测试与Eval的映射.md",
-      "bytes": 8457,
-      "sha256": "01c0ba2d30a01fadb5d5c513b9e9a7ec27b992944ece71c4a91128f05416e91f"
+      "bytes": 8293,
+      "sha256": "f9faab79ff67d0800d962ab2582d86a8ed2ed8d881ce4284c3d3a3397d03f7d1"
     },
     {
       "path": "正文/第二批/05-游戏工程案例集.md",
-      "bytes": 6974,
-      "sha256": "76ebacbe42845058458444ea55699ffcf2a720aa8a8c06d0060b6cbda502b35b"
+      "bytes": 9713,
+      "sha256": "797ce605ab4e4890832a967e1e78863b6878a1203d7e96d31c7a54d3c1a535c1"
+    },
+    {
+      "path": "正文/第二批/06-程序员如何对一次实现负责.md",
+      "bytes": 9419,
+      "sha256": "bc57884764f37008a6d5bbc22e9f3af480ba672ab8328ee3dd78414d8a55e1b8"
     },
     {
       "path": "正文/第五批/01-Harness-Engineering概念与架构.md",
@@ -211,8 +221,8 @@
     },
     {
       "path": "正文/第五批/02-Context-Engineering与知识检索.md",
-      "bytes": 5137,
-      "sha256": "c18aac8c89a94597f8ea34fe32550a48e50c0cd0805255a2b9a8460468283595"
+      "bytes": 5125,
+      "sha256": "24b70e99dab6cd4ef181f89b4cc086d1a0c564ebb8d9dbbba6d3a0062d5bc51c"
     },
     {
       "path": "正文/第五批/03-Agent规则-Skill与工作流设计.md",
@@ -226,8 +236,8 @@
     },
     {
       "path": "正文/第五批/05-Agent任务执行与反馈闭环.md",
-      "bytes": 4691,
-      "sha256": "14403cc7782e67bc1442698f1daee133751da8d8c23187620d1f9a821c7abefc"
+      "bytes": 5163,
+      "sha256": "712cd7dc87e163e0f737e4ab6a33dd9d6b28d3a2460f278a568d66cfa4b38f08"
     },
     {
       "path": "正文/第五批/06-Harness可观测性与审计.md",
@@ -246,13 +256,13 @@
     },
     {
       "path": "正文/第八批/01-综合框架与整合审查.md",
-      "bytes": 5271,
-      "sha256": "a48444a1e8f941536bb3f4d915b9978c77b9f6a4738ec785e4110c12510d8ca1"
+      "bytes": 5054,
+      "sha256": "a30a0a5fa5746291b35168a504b1cbbd51671e0029a81f663ab869220c16fcea"
     },
     {
       "path": "正文/第八批/02-目标工程体系架构与职责边界.md",
-      "bytes": 4161,
-      "sha256": "bc3f3442d1d814141ce1326772cf2371060f1a796c052f663cafe115396d0333"
+      "bytes": 4309,
+      "sha256": "2b0c0640dc089c58156b2b04b2b3a7cecca65b2a2a58021477d24b8990b90ecf"
     },
     {
       "path": "正文/第八批/03-工程资产模型与仓库结构.md",
@@ -261,18 +271,18 @@
     },
     {
       "path": "正文/第八批/04-端到端工作流与质量门禁.md",
-      "bytes": 3532,
-      "sha256": "68d6a9252f8385f2f247b46cb383ec150b0a2aa1b562d6df156f0b514d259472"
+      "bytes": 4015,
+      "sha256": "e96ddca17435f66fdb8df62e856f7ff6567881d9e4f1eee2b90d1f88951df5a0"
     },
     {
       "path": "正文/第八批/05-Agent Harness实施蓝图.md",
-      "bytes": 3918,
-      "sha256": "73b8bee9e8174455a0b13cbd678f43ca6076ba12ac735ff47a26faa6f77842ff"
+      "bytes": 3896,
+      "sha256": "9213da61b8404aa203ae9d95789c444abb479dfc659acefb6278b80866577204"
     },
     {
       "path": "正文/第八批/06-Eval平台与持续验证实施蓝图.md",
-      "bytes": 3266,
-      "sha256": "89d3c64c9a74ecc7644cf32063f501802faec8432e78c95ebe791a66b901586d"
+      "bytes": 3536,
+      "sha256": "a39906c0e842bf8057b8d0863f0a50c9cf67d4adb6be7d08967e8f5163e2c2c4"
     },
     {
       "path": "正文/第八批/07-游戏工程落地参考方案.md",
@@ -281,18 +291,18 @@
     },
     {
       "path": "正文/第八批/08-实施路线与成熟度模型.md",
-      "bytes": 3810,
-      "sha256": "1f139480330f847b49f2d12d24412967310b384292ffffc90d547a4371d606c0"
+      "bytes": 3779,
+      "sha256": "fbac775782ad03f6b89a6cde6bc716c46486898ccfc14ab332ac5cc73ad40f82"
     },
     {
       "path": "正文/第八批/09-风险-成本与反模式.md",
-      "bytes": 2836,
-      "sha256": "6b8379eae5d3d857b0bb0f61c73637e49819ed47fb47fc0362a2b936529b7ac9"
+      "bytes": 3090,
+      "sha256": "66e7994434eaee6dbbb24047ad940e863ff382d5ef2fc99f17b22a2c6e18d811"
     },
     {
       "path": "正文/第八批/10-试点项目实施包与验收标准.md",
-      "bytes": 5691,
-      "sha256": "9203260d6d048478f4755dc706297e70cd3a1d3387b7878ca56adbd62cba2f0c"
+      "bytes": 6242,
+      "sha256": "daaf0d78df084462075cde63c9c5bd4afd71d8d234a4f3476c17923740acb70d"
     },
     {
       "path": "正文/第六批/01-Eval的定位与评测对象.md",
@@ -316,8 +326,8 @@
     },
     {
       "path": "正文/第六批/05-软件质量测试与Eval的结合.md",
-      "bytes": 3837,
-      "sha256": "62f6edf91ab646ed822af5be9eb5b990d7db9f6a41a0b0945b4945759f99d9d8"
+      "bytes": 3972,
+      "sha256": "2e7a26661d08aac9ba35425b641c8fc26eefa893a1d8e0b741e9794f198d7a91"
     },
     {
       "path": "正文/第六批/06-基准测试与真实项目评测.md",
@@ -371,23 +381,23 @@
     },
     {
       "path": "正文/第四批/07-可读性证据模型与实施检查表.md",
-      "bytes": 5713,
-      "sha256": "3d936d6fc4b53c9d2795d9d86f05f3fde4ee398886a373d543e1fef8963ace4d"
+      "bytes": 5820,
+      "sha256": "6fafb435d550e89678cfb4711ac0cf4d05f51bb47482738d8a94e0c27bedf946"
     },
     {
       "path": "附录A-证据边界与引用审查.md",
-      "bytes": 27067,
-      "sha256": "6d6b2cdf569c599240efa0970ace8e5ab3b0557c4f27dabb66ca598ffd209b16"
+      "bytes": 29451,
+      "sha256": "9cb41da8359cefaab498bce5aa9c5599bddcea4417a28f22009cae305e9d2cfa"
     },
     {
       "path": "附录B-最终出版编辑与对抗式审校报告.md",
-      "bytes": 6904,
-      "sha256": "ae88c8b3aabd91fca51efd83467047fc5d33cdf6e44ce5d423dca5fe75fe29ac"
+      "bytes": 1113,
+      "sha256": "a49c857358156bf6de379c14f11a3c0852f41f85341f147e67e48cb67d033221"
     },
     {
       "path": "附录C-出版前最终关闭清单.md",
-      "bytes": 2726,
-      "sha256": "84bbb4b4fcdf06f6261a55c745e28aed8e19bb317ae55592093a1663a29a7f5f"
+      "bytes": 2520,
+      "sha256": "7edc785cfa0458da3e871db1cf77aa8a6383c47ba20c2f8620b8d482913cdd1a"
     }
   ]
 }
