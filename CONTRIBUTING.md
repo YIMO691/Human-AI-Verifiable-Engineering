@@ -15,11 +15,13 @@
 ## 提交修订
 
 - 通过 Pull Request 说明修改的结论、相关证据及复核方式。如果有对应的 Issue，请关联它。
-- 章节版与单文件手册有相同段落时，请写明两处位置，并检查改动后的引用、代码块和相对链接。
+- 请在对应分章修改正文，再由生成器更新合订本。提交时给出章节入口，检查改动后的引用、代码块和相对链接。
 - 对真实试点的观察，请注明项目条件、版本、样本和局限。各版本的审阅性质、已完成的出版校对及反馈入口见附录 C。[正式版出版核验](handbook/附录C-出版前最终关闭清单.md)
 
-编辑分章、导读、文献或附录后，在仓库根运行 `python tools/build_handbook.py` 同步合订本和 SHA-256 清单。提交前用 `python tools/build_handbook.py --check` 验证可重建性。
+编辑分章、导读、文献或附录后，在仓库根运行 `python tools/build_handbook.py` 同步目录、合订本和 SHA-256 清单。提交前用 `python tools/build_handbook.py --check` 验证可重建性。
 
-示例回归使用 markdown-it-py、PyYAML 与 gherkin-official。运行 `python tools/check_handbook_examples.py` 可逐块解析模板，核对空值和 Gherkin 步骤，并比较两种版本中的示例。Mermaid 的实际渲染版本及结果见[本轮复测](docs/reviews/v1.0-rc1/fixes.md)。
+在项目使用的 Python 环境安装 `markdown-it-py`、`PyYAML`、`gherkin-official`，运行 `python tools/check_handbook_examples.py` 检查单文件的导航、示例内容一致性、YAML 字段与 Gherkin 步骤。Mermaid 图形的实际渲染另行记录。[本版编校记录](docs/reviews/v1.1.0/integration.md) · [上一版技术复测](docs/reviews/v1.0-rc1/fixes.md)
+
+读者 ZIP 应取自准备发布的同一提交，保留根目录下的手册、编校记录、协作模板和重建脚本。解压到新目录后重跑两项检查，再比较包内、单独分发的 Markdown 与提交中的文件摘要。发布记录需区分分支发布稿与已创建的 Release。
 
 本仓库尚未指定开放许可证。引用第三方论文、规范和报告时，请保留作者、出处和原始链接。
