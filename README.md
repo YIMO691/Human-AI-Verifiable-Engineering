@@ -20,3 +20,10 @@
 发现术语、引文、技术结论或模板有问题时，请写明版本、原句和判断依据。记录新试点时，请写明原有做法、接手者实际做了什么、证据如何复查。[技术复核模板](.github/ISSUE_TEMPLATE/technical-review.md) · [项目试点模板](.github/ISSUE_TEMPLATE/project-pilot.md)
 
 [贡献指南](CONTRIBUTING.md) · [版本记录](CHANGELOG.md) · [第一候选版存档](https://github.com/YIMO691/Human-AI-Verifiable-Engineering/releases/tag/v1.0-rc1)
+## 个人工程判断专题
+
+新增 companion supplement：《AI 辅助开发中的程序员工程判断与责任实践》。专题讨论程序员如何形成独立判断、推演行为、调查项目事实、划分决策责任，并审查 AI 辅助实现的结果。
+
+[专题入口](handbook/专题/程序员个人工程判断/README.md) · [专题总览](handbook/专题/程序员个人工程判断/00-专题总览.md)
+
+该专题是主手册 v1.0.0 的补充材料，不改变已发布版本；外部独立审稿和逐项出版级引文核验仍待完成。
